@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { motion } from "framer-motion";
 
-interface LivePlan {
+export interface LivePlan {
   id: string;
   name?: string;
   nameAr?: string;
@@ -18,7 +18,7 @@ interface LivePlan {
 const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.mikman.net";
 const TIER_KEYS = ["basic", "pro", "max"] as const;
 
-export default function Plans() {
+export default function Plans({ initialPlans = {} }: { initialPlans?: Record<string, LivePlan> }) {
   const t = useTranslations("plans");
   const locale = useLocale();
   const isAr = locale === "ar";
@@ -31,7 +31,7 @@ export default function Plans() {
     highlight: boolean;
   }[];
 
-  const [livePlans, setLivePlans] = useState<Record<string, LivePlan>>({});
+  const [livePlans, setLivePlans] = useState<Record<string, LivePlan>>(initialPlans);
 
   useEffect(() => {
     let active = true;
