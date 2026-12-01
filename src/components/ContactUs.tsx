@@ -54,7 +54,7 @@ export default function ContactUs() {
             className="lg:col-span-5 space-y-8"
           >
             <div className="bg-surface-card backdrop-blur-xl border border-border rounded-2xl p-8 shadow-xl space-y-6">
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary to-blue-600 border border-white/20 text-white flex items-center justify-center shadow-lg shadow-primary/30">
+              <div className="w-14 h-14 rounded-2xl bg-primary border border-white/20 text-white flex items-center justify-center shadow-lg shadow-primary/30">
                 <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                 </svg>
@@ -150,7 +150,7 @@ export default function ContactUs() {
 
               <button
                 type="submit"
-                className="w-full bg-gradient-to-r from-primary to-blue-600 hover:from-primary-dark hover:to-blue-700 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 text-xs uppercase tracking-wider shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:scale-[1.01]"
+                className="w-full bg-primary hover:bg-primary-dark text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 text-xs uppercase tracking-wider shadow-lg shadow-primary/30 hover:shadow-primary/50 hover:scale-[1.01]"
               >
                 {t("sendBtn")}
               </button>

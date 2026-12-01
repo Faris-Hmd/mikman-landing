@@ -21,13 +21,13 @@ export default function ParallaxBackground() {
           <defs>
             {/* Hexagon mesh grid */}
             <pattern id="global-hex" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse">
-              <path d="M40 0 L80 20 L80 60 L40 80 L0 60 L0 20 Z" fill="none" stroke="#2563eb" strokeWidth="0.5" opacity="0.08" />
+              <path d="M40 0 L80 20 L80 60 L40 80 L0 60 L0 20 Z" fill="none" stroke="#3b82f6" strokeWidth="0.5" opacity="0.08" />
             </pattern>
             {/* Circuit trace pattern */}
             <pattern id="global-circuit" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
-              <path d="M0 60h40l15-15h30l15 15h20" fill="none" stroke="#2563eb" strokeWidth="0.5" opacity="0.09" />
-              <path d="M60 0v40l-15 15v30l15 15v20" fill="none" stroke="#2563eb" strokeWidth="0.5" opacity="0.09" />
-              <circle cx="60" cy="60" r="2" fill="#2563eb" opacity="0.18" />
+              <path d="M0 60h40l15-15h30l15 15h20" fill="none" stroke="#3b82f6" strokeWidth="0.5" opacity="0.09" />
+              <path d="M60 0v40l-15 15v30l15 15v20" fill="none" stroke="#3b82f6" strokeWidth="0.5" opacity="0.09" />
+              <circle cx="60" cy="60" r="2" fill="#3b82f6" opacity="0.18" />
             </pattern>
           </defs>
 
@@ -36,7 +36,7 @@ export default function ParallaxBackground() {
           <rect width="100%" height="100%" fill="url(#global-circuit)" />
 
           {/* Background Graph Lines / Telemetry Bandwidth Waves */}
-          <g stroke="#2563eb" fill="none" strokeWidth="1" opacity="0.12">
+          <g stroke="#3b82f6" fill="none" strokeWidth="1" opacity="0.12">
             {/* Wave Graph Line 1 */}
             <path d="M0 200 Q 250 120, 500 220 T 1000 180 T 1500 240 T 2000 160" />
             {/* Wave Graph Line 2 */}
@@ -48,7 +48,7 @@ export default function ParallaxBackground() {
           </g>
 
           {/* Continuous Network Interconnect Lines */}
-          <g stroke="#2563eb" strokeWidth="0.6" opacity="0.15">
+          <g stroke="#3b82f6" strokeWidth="0.6" opacity="0.15">
             <line x1="8%" y1="5%" x2="30%" y2="12%" />
             <line x1="30%" y1="12%" x2="52%" y2="7%" />
             <line x1="52%" y1="7%" x2="78%" y2="15%" />
@@ -68,7 +68,7 @@ export default function ParallaxBackground() {
           </g>
 
           {/* Glowing Network Nodes */}
-          <g fill="#2563eb">
+          <g fill="#3b82f6">
             <circle cx="8%" cy="5%" r="3" opacity="0.35" />
             <circle cx="30%" cy="12%" r="4" opacity="0.45" />
             <circle cx="52%" cy="7%" r="3" opacity="0.35" />

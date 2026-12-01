@@ -44,7 +44,7 @@ export default function ThemeToggle() {
       {/* Moon icon */}
       <svg
         className={`w-4 h-4 transition-all duration-300 absolute ${
-          theme === "dark" ? "opacity-0 -rotate-90 scale-0" : "opacity-100 rotate-0 scale-100 text-blue-600"
+          theme === "dark" ? "opacity-0 -rotate-90 scale-0" : "opacity-100 rotate-0 scale-100 text-primary"
         }`}
         fill="none"
         stroke="currentColor"

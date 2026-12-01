@@ -187,7 +187,7 @@ export default function Showcase() {
             href="https://app.mikman.net"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 sm:gap-3 bg-gradient-to-r from-primary to-blue-600 hover:from-primary-dark hover:to-blue-700 text-white font-extrabold px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-xl transition-all duration-300 shadow-sm hover:scale-105 group text-xs sm:text-sm uppercase tracking-wider"
+            className="inline-flex items-center gap-2 sm:gap-3 bg-primary hover:bg-primary-dark text-white font-extrabold px-5 sm:px-8 py-2.5 sm:py-3.5 rounded-xl transition-all duration-300 shadow-sm hover:scale-105 group text-xs sm:text-sm uppercase tracking-wider"
           >
             <svg className="w-4 h-4 sm:w-5 sm:h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9" />

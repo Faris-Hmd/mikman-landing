@@ -141,7 +141,7 @@ export default function Plans({ initialPlans = {} }: { initialPlans?: Record<str
 
               {/* Popular Badge */}
               {tier.highlight && (
-                <div className="absolute top-3 right-3 bg-gradient-to-r from-blue-600 to-cyan-500 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">
+                <div className="absolute top-3 right-3 bg-primary text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-sm">
                   {isAr ? "الأكثر اختيارًا" : "Most Popular"}
                 </div>
               )}

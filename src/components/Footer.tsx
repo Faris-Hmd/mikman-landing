@@ -15,7 +15,7 @@ export default function Footer() {
           {/* Logo & Tagline */}
           <div className="flex flex-col items-center md:items-start text-center md:text-left gap-2">
             <a href="/" className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-primary to-blue-600 flex items-center justify-center text-white rotate-3 border border-white/20 shrink-0">
+              <div className="w-7 h-7 rounded-lg bg-primary flex items-center justify-center text-white rotate-3 border border-white/20 shrink-0">
                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">
                   <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
                 </svg>
