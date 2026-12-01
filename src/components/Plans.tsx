@@ -1,13 +1,28 @@
- "use client";
+"use client";
 
+import { useEffect, useMemo, useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import { motion } from "framer-motion";
+
+interface LivePlan {
+  id: string;
+  name?: string;
+  nameAr?: string;
+  priceSdg?: number;
+  priceUsd?: number;
+  days?: number;
+  maxRouters?: number;
+  description?: string;
+}
+
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "https://api.mikman.net";
+const TIER_KEYS = ["basic", "pro", "max"] as const;
 
 export default function Plans() {
   const t = useTranslations("plans");
   const locale = useLocale();
   const isAr = locale === "ar";
-  const tiers = t.raw("tiers") as {
+  const staticTiers = t.raw("tiers") as {
     name: string;
     price: string;
     period: string;
@@ -15,6 +30,64 @@ export default function Plans() {
     cta: string;
     highlight: boolean;
   }[];
+
+  const [livePlans, setLivePlans] = useState<Record<string, LivePlan>>({});
+
+  useEffect(() => {
+    let active = true;
+    fetch(`${API_BASE}/api/users/plans`, { cache: "no-store" })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (!active || !data || !Array.isArray(data.plans)) return;
+        const map: Record<string, LivePlan> = {};
+        for (const p of data.plans as LivePlan[]) {
+          if (p?.id) map[p.id.toLowerCase()] = p;
+        }
+        setLivePlans(map);
+      })
+      .catch(() => {
+        // Silently fall back to static translation tiers
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const tiers = useMemo(() => {
+    return staticTiers.map((tier, idx) => {
+      const key = TIER_KEYS[idx];
+      const live = key ? livePlans[key] : undefined;
+      if (!live) return tier;
+
+      const priceUsd = Math.round(
+        live.priceUsd ?? (live.priceSdg ? live.priceSdg / 6000 : 0)
+      );
+      const nextPeriod =
+        live.days && live.days !== 30
+          ? isAr
+            ? `/ ${live.days} يوم`
+            : `/${live.days} days`
+          : tier.period;
+
+      const nextFeatures = [...tier.features];
+      if (live.maxRouters && nextFeatures.length > 0) {
+        nextFeatures[0] = isAr
+          ? live.maxRouters === 1
+            ? "جهاز مايكروتك واحد"
+            : `حتى ${live.maxRouters} أجهزة مايكروتك`
+          : live.maxRouters === 1
+          ? "1 MikroTik router"
+          : `Up to ${live.maxRouters} MikroTik routers`;
+      }
+
+      return {
+        ...tier,
+        price: `$${priceUsd}`,
+        period: nextPeriod,
+        features: nextFeatures,
+      };
+    });
+  }, [staticTiers, livePlans, isAr]);
 
   return (
     <section id="plans" className="py-20 sm:py-24 relative overflow-hidden bg-bg/90 transition-colors duration-200">
